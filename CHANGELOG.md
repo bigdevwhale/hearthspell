@@ -8,6 +8,19 @@ then close it like any HTML comment. The release notes carry it, and the chat bo
 
 All notable changes to Hearthspell. Versions follow [semantic versioning](https://semver.org/).
 
+## [1.5.3] - 2026-12-04
+
+### Added
+- **Half a year and a year (#19):** 180 and 365 days among the quick intervals; any number from 1 to 365 is still on the ± buttons above them (#17).
+
+### Fixed
+- **Imps in the plural (#15):** the tip about imps no longer starts with one and goes on about them all.
+
+<!-- tg
+Для заклинаний появились интервалы раз в полгода и раз в год; любой другой можно выставить кнопками ± над ними
+Подсказка про пакостников теперь говорит о них одинаково, без путаницы в числе
+-->
+
 ## [1.5.2] - 2026-11-17
 
 ### Fixed

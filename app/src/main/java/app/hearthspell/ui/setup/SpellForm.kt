@@ -81,7 +81,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import kotlin.math.roundToInt
 
-private val quickDays = listOf(1, 2, 3, 7, 14, 30, 90)
+private val quickDays = listOf(1, 2, 3, 7, 14, 30, 90, 180, 365)
 
 /** Creates a spell on [floorId] (id 0) or edits spell [id]. */
 @OptIn(ExperimentalLayoutApi::class)
