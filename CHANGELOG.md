@@ -8,6 +8,15 @@ then close it like any HTML comment. The release notes carry it, and the chat bo
 
 All notable changes to Hearthspell. Versions follow [semantic versioning](https://semver.org/).
 
+## [1.5.4] - 2026-12-08
+
+### Added
+- **Stairs between rooms (#13):** under a room's picture, «▲ the floor above» and «▼ the floor below» open the next room straight away; Back still leads to the tower.
+
+<!-- tg
+В каждой комнате появилась лестница: «▲» и «▼» ведут на соседний этаж без возврата в башню
+-->
+
 ## [1.5.3] - 2026-12-04
 
 ### Added

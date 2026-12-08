@@ -105,6 +105,8 @@ class WData(val world: World, val settings: Settings) {
 /** Everything a screen can open. Ids of 0 mean "new". */
 class Go(private val nav: NavHostController) {
     fun floor(id: Long) = nav.navigate("floor/$id")
+    /** Up or down the stairs (#13): the next room takes this one's place, so Back still leads to the tower. */
+    fun stairs(to: Long) = nav.navigate("floor/$to") { popUpTo("floor/{id}") { inclusive = true } }
     /** The spell editor: an existing spell, or a new one on [floorId]. */
     fun spellForm(id: Long = 0, floorId: Long = 0) = nav.navigate("spellForm?id=$id&floor=$floorId")
     fun floorForm(id: Long = 0) = nav.navigate("floorForm/$id")

@@ -11,6 +11,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
+import app.hearthspell.ui.components.Chip
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -226,6 +227,17 @@ fun FloorScreen(id: Long, data: WData, go: Go) {
                         else -> gs(R.string.floor_spotless) to U.c.good
                     }
                     Text(label, style = UType.Muted.copy(color = color))
+                }
+            }
+            // the stairs (#13): to the floor above and below without going back out to the tower
+            val at = w.floors.indexOfFirst { it.id == id }
+            val up = w.floors.getOrNull(at - 1)
+            val down = w.floors.getOrNull(at + 1)
+            if (up != null || down != null) item {
+                Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 10.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                    if (up != null) Chip("▲ " + floorName(up), false, { go.stairs(up.id) }, Modifier.weight(1f, fill = false)) else Spacer(Modifier)
+                    Spacer(Modifier.width(8.dp))
+                    if (down != null) Chip("▼ " + floorName(down), false, { go.stairs(down.id) }, Modifier.weight(1f, fill = false))
                 }
             }
             item {
