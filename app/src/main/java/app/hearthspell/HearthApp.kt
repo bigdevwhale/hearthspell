@@ -31,6 +31,7 @@ class AppContainer(private val context: Context) {
     suspend fun changed() {
         Alarms.reschedule(context)
         runCatching { TowerWidget.update(context) }
+        runCatching { app.hearthspell.notify.TodayWidget.update(context) }
     }
 }
 

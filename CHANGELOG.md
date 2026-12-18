@@ -8,6 +8,23 @@ then close it like any HTML comment. The release notes carry it, and the chat bo
 
 All notable changes to Hearthspell. Versions follow [semantic versioning](https://semver.org/).
 
+## [1.6.0] - 2026-12-18
+
+### Added
+- **«Today» widget (#20):** today's and overdue chores on the home screen, each with its helper and the imp it let in; tap a row to cast it. Must-dos come first, done ones sink to the bottom with a green seal; the master, the imp count and a progress strip on top.
+- **Must-dos (#18):** a spell can be marked «must be done on its day»; on that day it stands first in the tower in a «Must do today» panel, where the box casts it.
+- **Helpers can be hidden (#22):** a setting turns off the broom, the sponge and the others walking the floors; imps stay.
+
+### Fixed
+- **The tower no longer floats (#21):** stone wall instead of a strip of sky above the base, in the app and in the tower widget; the holes in the roof are filled.
+
+<!-- tg
+Новый виджет «На сегодня»: дела дня с помощниками и пакостниками, отмечаются прямо с главного экрана
+Дела можно сделать обязательными – в свой день они стоят первыми в башне
+Помощников в комнатах можно скрыть в настройках
+Башня больше не висит в воздухе, крыша без дыр
+-->
+
 ## [1.5.4] - 2026-12-08
 
 ### Added

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spell_must">Обязательное</string>
+    <string name="spell_must_sub">Полить цветы, покормить кота: в свой день такое дело стоит первым в башне и на виджете.</string>
+    <string name="tower_must">Обязательно сегодня</string>
+    <string name="tower_must_done">Все обязательные дела на сегодня сделаны.</string>
+    <string name="settings_helpers">Помощники в комнатах</string>
+    <string name="settings_helpers_sub">Метла, губка и другие, что ходят по этажам. Если выключить, в комнатах будет тихо.</string>
+    <string name="widget_today_name">На сегодня в башне</string>
+    <string name="widget_today_desc">Дела на сегодня с отметкой прямо на главном экране</string>
+    <string name="widget_today_title">На сегодня</string>
+    <string name="widget_today_empty">На сегодня всё. Кот спит.</string>
+    <string name="widget_today_done">Сделано %1$d из %2$d</string>
+    <string name="widget_today_clear">Пакостников нет</string>
+    <string name="widget_today_must">обязательно</string>
+</resources>

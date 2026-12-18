@@ -197,6 +197,21 @@ class World(
             .sortedWith(compareBy<Spell> { freshness(it) }.thenByDescending { overdueDays(it) / it.intervalDays.toFloat() })
     }
 
+    /** Must-do spells whose day has come, and those already done today (they stay, ticked) (#18). */
+    val mustToday: List<Spell> by lazy {
+        spells.filter { it.must && !it.paused && (daysLeft(it) == 0 || castToday(it.id)) }
+            .sortedWith(compareBy<Spell> { castToday(it.id) }.thenBy { freshness(it) })
+    }
+
+    /**
+     * Today's list for the widget (#20): everything due today or late, and what was done today; must-dos first, the
+     * undone before the done, the most faded first.
+     */
+    val todayList: List<Spell> by lazy {
+        spells.filter { !it.paused && (daysLeft(it) == 0 || castToday(it.id)) }
+            .sortedWith(compareBy<Spell> { castToday(it.id) }.thenByDescending { it.must }.thenBy { freshness(it) })
+    }
+
     /** Small spells (effort 1) for a low-energy day, most urgent first. */
     val cantrips: List<Spell> by lazy {
         spells.filter { !it.paused && it.effort == 1 }.sortedBy { freshness(it) }

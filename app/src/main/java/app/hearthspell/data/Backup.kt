@@ -26,7 +26,7 @@ object Backup {
             .put("spells", JSONArray(d.spells().map {
                 JSONObject().put("id", it.id).put("floorId", it.floorId).put("presetKey", it.presetKey ?: JSONObject.NULL).put("name", it.name)
                     .put("intervalDays", it.intervalDays).put("effort", it.effort).put("helper", it.helper).put("lastCastAt", it.lastCastAt)
-                    .put("createdAt", it.createdAt).put("paused", it.paused).put("sort", it.sort)
+                    .put("createdAt", it.createdAt).put("paused", it.paused).put("sort", it.sort).put("must", it.must)
             }))
             .put("casts", JSONArray(d.casts().map {
                 JSONObject().put("id", it.id).put("spellId", it.spellId).put("at", it.at).put("mana", it.mana)
@@ -58,7 +58,7 @@ object Backup {
             Spell(
                 id = getLong("id"), floorId = getLong("floorId"), presetKey = str("presetKey"), name = optString("name"),
                 intervalDays = optInt("intervalDays", 7), effort = optInt("effort", 2), helper = optString("helper", "BROOM"),
-                lastCastAt = optLong("lastCastAt"), createdAt = optLong("createdAt"), paused = optBoolean("paused"), sort = optInt("sort"),
+                lastCastAt = optLong("lastCastAt"), createdAt = optLong("createdAt"), paused = optBoolean("paused"), sort = optInt("sort"), must = optBoolean("must"),
             )
         }
         val casts = root.list("casts") {

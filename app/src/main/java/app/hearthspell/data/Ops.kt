@@ -79,6 +79,7 @@ suspend fun HearthDao.addSpell(
     freshness: Float = 0.25f + random.nextFloat() * 0.65f,
     /** Overrides [freshness] when the user picked the day it's due. */
     lastCastAt: Long? = null,
+    must: Boolean = false,
 ): Long {
     val sort = (spellIdsOf(floorId).size)
     val back = ((1f - freshness) * intervalDays * DAY_MS).toLong()
@@ -93,6 +94,7 @@ suspend fun HearthDao.addSpell(
             lastCastAt = lastCastAt ?: (now - back),
             createdAt = now,
             sort = sort,
+            must = must,
         )
     )
 }

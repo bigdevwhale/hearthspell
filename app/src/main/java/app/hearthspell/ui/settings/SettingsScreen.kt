@@ -177,6 +177,7 @@ fun SettingsScreen(data: WData, go: Go) {
             Panel(Modifier.fillMaxWidth(), padding = PaddingValues(horizontal = 14.dp, vertical = 4.dp)) {
                 ToggleRow(stringResource(R.string.settings_haptics), s.haptics, { on -> update { it.copy(haptics = on) } })
                 ToggleRow(stringResource(R.string.settings_sound), s.sound, { on -> update { it.copy(sound = on) } })
+                ToggleRow(stringResource(R.string.settings_helpers), s.helpers, { on -> update { it.copy(helpers = on) } }, sub = stringResource(R.string.settings_helpers_sub))
             }
             Gap(10.dp)
             PixelButton(

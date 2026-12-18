@@ -101,6 +101,7 @@ fun SpellFormScreen(id: Long, floorId: Long, data: WData, go: Go) {
     var effort by rememberSaveable { mutableIntStateOf(existing?.effort ?: 2) }
     var helper by rememberSaveable { mutableStateOf(existing?.helper ?: HelperKind.BROOM.name) }
     var paused by rememberSaveable { mutableStateOf(existing?.paused ?: false) }
+    var must by rememberSaveable { mutableStateOf(existing?.must ?: false) }
     var confirmDelete by remember { mutableStateOf(false) }
     // Days from today until the spell is due next. An existing spell keeps its own rhythm until this is touched.
     var dueTouched by rememberSaveable { mutableStateOf(false) }
@@ -126,7 +127,7 @@ fun SpellFormScreen(id: Long, floorId: Long, data: WData, go: Go) {
             if (e != null) {
                 upsertSpell(
                     e.copy(
-                        name = name.trim(), floorId = floor, intervalDays = days, effort = effort, helper = helper, paused = paused,
+                        name = name.trim(), floorId = floor, intervalDays = days, effort = effort, helper = helper, paused = paused, must = must,
                         // Resuming starts the interval afresh rather than waking up to a pile of imps.
                         lastCastAt = when {
                             dueTouched && !paused -> dueLastCast
@@ -136,7 +137,7 @@ fun SpellFormScreen(id: Long, floorId: Long, data: WData, go: Go) {
                     )
                 )
             } else {
-                for (f in floors) addSpell(f, null, now, name = name.trim(), intervalDays = days, effort = effort, helper = helper, lastCastAt = dueLastCast)
+                for (f in floors) addSpell(f, null, now, name = name.trim(), intervalDays = days, effort = effort, helper = helper, lastCastAt = dueLastCast, must = must)
             }
         }
         go.back()
@@ -209,11 +210,11 @@ fun SpellFormScreen(id: Long, floorId: Long, data: WData, go: Go) {
             Gap(6.dp)
             Text(stringResource(R.string.spell_helper_note), style = UType.Muted)
 
-            if (existing != null) {
-                SectionTitle(stringResource(R.string.spell_more))
-                Panel(Modifier.fillMaxWidth(), padding = PaddingValues(horizontal = 14.dp, vertical = 4.dp)) {
-                    ToggleRow(stringResource(R.string.spell_pause), paused, { paused = it }, sub = stringResource(R.string.spell_pause_sub))
-                }
+            SectionTitle(stringResource(R.string.spell_more))
+            Panel(Modifier.fillMaxWidth(), padding = PaddingValues(horizontal = 14.dp, vertical = 4.dp)) {
+                // A must-do: on its day it stands first in the tower and on the widget (#18).
+                ToggleRow(stringResource(R.string.spell_must), must, { must = it }, sub = stringResource(R.string.spell_must_sub))
+                if (existing != null) ToggleRow(stringResource(R.string.spell_pause), paused, { paused = it }, sub = stringResource(R.string.spell_pause_sub))
             }
 
             if (existing == null) FromGrimoire(floor, data)

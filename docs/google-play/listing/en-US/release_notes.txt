@@ -1,1 +1,1 @@
-New in 1.4.0: a new hand-painted look and storybook fonts. A Chronicle tab with your week, a chart of casts and favourite spells. Postcards to share your tower, rooms, helpers and imps. Holiday mode pauses every spell while you're away. The master's requests stay the same all week and count once cast.
+New in 1.6.0: a «Today» widget with the day's chores, their helpers and imps, ticked off right on the home screen. Must-dos stand first in the tower on their day. Helpers in the rooms can be hidden in settings. The tower no longer floats, and the roof has no holes.

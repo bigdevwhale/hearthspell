@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.sp
 import app.hearthspell.R
 import app.hearthspell.content.FloorKind
 import app.hearthspell.container
+import app.hearthspell.data.cast
 import app.hearthspell.data.Floor
 import app.hearthspell.data.endVacation
 import app.hearthspell.domain.World
@@ -79,7 +80,7 @@ internal fun WData.look(f: Floor, withApprentice: Boolean = false): FloorLook {
         kind = FloorKind.of(f.kind),
         dust = w.dust(f.id),
         imps = imps,
-        helpers = w.helpersOn(f.id).map { it.kind },
+        helpers = if (settings.helpers) w.helpersOn(f.id).map { it.kind } else emptyList(),
         decor = w.decorOn(f.id),
         cat = settings.catName.isNotBlank() && w.catFloorId == f.id,
         gift = w.giftOn(f.id)?.trinket,
@@ -110,6 +111,7 @@ fun TowerTab(data: WData, go: Go) {
     Box(Modifier.fillMaxSize()) {
     LazyColumn(Modifier.fillMaxSize().background(sky.low), contentPadding = PaddingValues(bottom = 8.dp)) {
         item { Box(Modifier.fillMaxWidth().background(sky.top)) { TowerHeader(data, go) } }
+        if (w.mustToday.isNotEmpty()) item { Box(Modifier.fillMaxWidth().background(sky.top)) { MustToday(data, go) } }
         item { Box(Modifier.fillMaxWidth().background(sky.top)) { Requests(data, go) } }
         item { Box(Modifier.fillMaxWidth().background(sky.top)) { TowerCards(data, go) } }
         item {
@@ -232,6 +234,43 @@ private fun Requests(data: WData, go: Go) {
                 Spacer(Modifier.size(4.dp))
                 Text(gs(R.string.tower_requests_done), style = UType.Muted.copy(color = U.c.good))
             }
+        }
+    }
+}
+
+/** The must-dos whose day has come, first thing in the tower: a tap on the box casts it, on the name opens its floor (#18). */
+@Composable
+private fun MustToday(data: WData, go: Go) {
+    val w = data.world
+    val container = LocalContext.current.container
+    val feel = app.hearthspell.ui.LocalFeel.current
+    Panel(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), padding = PaddingValues(horizontal = 14.dp, vertical = 12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            PixelIcon(Glyphs.star, U.c.danger, size = 14.dp)
+            Spacer(Modifier.width(8.dp))
+            Text(gs(R.string.tower_must).uppercase(), style = UType.Eyebrow.copy(color = U.c.danger), modifier = Modifier.weight(1f))
+        }
+        Spacer(Modifier.size(6.dp))
+        w.mustToday.forEach { s ->
+            val done = w.castToday(s.id)
+            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.size(26.dp).pixelBox(if (done) U.c.good else U.c.surface2, U.c.outline)
+                        .clickable(enabled = !done) { feel?.cast(app.hearthspell.ui.Chime.nextStep()); container.write { cast(s, w) } },
+                    contentAlignment = Alignment.Center,
+                ) { if (done) PixelIcon(Glyphs.check, U.c.outline, size = 13.dp) }
+                Spacer(Modifier.width(10.dp))
+                Text(
+                    spellName(s), style = UType.Body.copy(color = if (done) U.c.faint else U.c.ink),
+                    modifier = Modifier.weight(1f).clickable { go.floor(s.floorId) }, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(floorName(w.floor(s.floorId)), style = UType.Small, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 110.dp))
+            }
+        }
+        if (w.mustToday.all { w.castToday(it.id) }) {
+            Spacer(Modifier.size(4.dp))
+            Text(gs(R.string.tower_must_done), style = UType.Muted.copy(color = U.c.good))
         }
     }
 }

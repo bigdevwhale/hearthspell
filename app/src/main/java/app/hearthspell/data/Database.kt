@@ -46,6 +46,8 @@ data class Spell(
     /** Paused spells don't fade (holidays, a broken washing machine). */
     val paused: Boolean = false,
     val sort: Int = 0,
+    /** Must be done on the day it's due (watering the plants, not dusting): shown first in the tower (#18). */
+    @androidx.room.ColumnInfo(defaultValue = "0") val must: Boolean = false,
 )
 
 /** One casting of a spell: the chore was done. [mana] is what it earned, doubled for the master's requests. */
@@ -192,9 +194,9 @@ interface HearthDao {
 
 @Database(
     entities = [Floor::class, Spell::class, Cast::class, Reagent::class, Decor::class, Find::class, Brew::class, Wear::class],
-    version = 2,
+    version = 3,
     exportSchema = true,
-    autoMigrations = [AutoMigration(from = 1, to = 2)],
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
 )
 abstract class HearthDatabase : RoomDatabase() {
     abstract fun dao(): HearthDao

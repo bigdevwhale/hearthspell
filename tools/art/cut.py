@@ -413,11 +413,26 @@ def clear_box(im):
     return (x0 // D, y0 // D, -(-(x1 + 1 - x0) // D), -(-(y1 + 1 - y0) // D), bool(fill < 0.8))
 
 
+def fill_holes(im, src):
+    """Clear spots inside the picture (purple shingles the key took for magenta, #21) get their own colours back:
+    only the clear that reaches the edge is background."""
+    a = np.asarray(im).copy()
+    clear = a[..., 3] < 250
+    lab, n = ndimage.label(clear)
+    edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    inside = clear & ~np.isin(lab, list(edge))
+    o = np.asarray(src)
+    a[inside] = o[inside]
+    a[inside, 3] = 255
+    return Image.fromarray(a, "RGBA")
+
+
 def outside(name, cells_w, cells_h):
     p = SHEETS / f"{name}.png"
     if not p.exists():
         return None
-    im = key(Image.open(p))
+    src = Image.open(p).convert("RGBA")
+    im = fill_holes(key(src), src)
     a = np.asarray(im)[..., 3] > 40
     ys, xs = np.nonzero(a)
     im = im.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))

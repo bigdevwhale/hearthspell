@@ -48,6 +48,8 @@ data class Settings(
     val vacationSince: Long = 0,
     /** Spells the holiday paused, the ones to wake on return. */
     val vacationIds: Set<String> = emptySet(),
+    /** The animated helpers walking about the floors; some prefer the rooms quiet (#22). */
+    val helpers: Boolean = true,
 ) {
     val onVacation: Boolean get() = vacationSince > 0
     val pinnedRequests: Pair<Long, List<Long>>? get() = if (requestsWeek >= 0) requestsWeek to requestIds else null
@@ -77,6 +79,7 @@ class SettingsStore(context: Context) {
         requestIds = this[REQUEST_IDS].orEmpty().split(',').mapNotNull { it.toLongOrNull() },
         vacationSince = this[VACATION_SINCE] ?: 0,
         vacationIds = this[VACATION_IDS] ?: emptySet(),
+        helpers = this[HELPERS] ?: true,
     )
 
     suspend fun now(): Settings = settings.first()
@@ -102,6 +105,7 @@ class SettingsStore(context: Context) {
             it[REQUEST_IDS] = s.requestIds.joinToString(",")
             it[VACATION_SINCE] = s.vacationSince
             it[VACATION_IDS] = s.vacationIds
+            it[HELPERS] = s.helpers
         }
     }
 
@@ -124,5 +128,6 @@ class SettingsStore(context: Context) {
         val REQUEST_IDS = stringPreferencesKey("request_ids")
         val VACATION_SINCE = longPreferencesKey("vacation_since")
         val VACATION_IDS = stringSetPreferencesKey("vacation_ids")
+        val HELPERS = booleanPreferencesKey("helpers")
     }
 }

@@ -257,4 +257,17 @@ class WorldTest {
         val spent = world(listOf(spell(1)), cs, decor = listOf(Decor(kind = "CUSHION", floorId = 0, cost = 25, boughtAt = now)))
         assertFalse(spent.canUndo(cs[0]))
     }
+
+    @Test
+    fun mustDosComeFirstOnTheirDayAndStayTickedOnceDone() {
+        // A daily must-do due now, an ordinary chore late, a must-do not due for days, and one done an hour ago.
+        val water = spell(1, days = 1, ago = 1.2).copy(must = true)
+        val dust = spell(2, days = 7, ago = 9.0)
+        val later = spell(3, days = 7, ago = 1.0).copy(must = true)
+        val fed = spell(4, days = 1, ago = 1.0 / 24).copy(must = true)
+        val w = world(listOf(water, dust, later, fed), casts = listOf(Cast(id = 1, spellId = 4, at = now - DAY_MS / 24, mana = 5)))
+        assertEquals(listOf(1L, 4L), w.mustToday.map { it.id })
+        // The widget's list: the undone must-do, then the late chore, then what's already done today (#20).
+        assertEquals(listOf(1L, 2L, 4L), w.todayList.map { it.id })
+    }
 }

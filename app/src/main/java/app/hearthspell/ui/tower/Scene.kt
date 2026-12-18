@@ -636,8 +636,15 @@ internal fun DrawScope.drawBase(base: ImageBitmap, t: Float, sky: Sky, ts: Tower
     val tick = t.toLong()
     val g = grid()
     g.sideSky(BASE_GROUND, sky, 11, tick)
-    // The sky shows above the wall's crenellations too.
-    Art.sky(sky.day)?.let { g.tiled(it, TX, 0, SCENE_W, BASE_GROUND, hash(11, 1) % it.h) }
+    // The tower's own stone goes down behind the wall, so the lowest floor stands on it instead of floating over a
+    // strip of sky (#21).
+    val stone = if (sky.day) Color(0xFF4A4258) else Color(0xFF2C2638)
+    val joint = if (sky.day) Color(0xFF39324A) else Color(0xFF221D2E)
+    g.rect(TX + 2, 0, SCENE_W - 4, BASE_GROUND, stone)
+    for (y in 0 until BASE_GROUND step 4) {
+        g.rect(TX + 2, y + 3, SCENE_W - 4, 1, joint)
+        for (x in TX + 2 + (if ((y / 4) % 2 == 0) 0 else 4) until TX + SCENE_W - 2 step 8) g.rect(x, y, 1, 3, joint)
+    }
     g.seasonAir(BASE_GROUND, ts.seasons, ts.potions, sky, tick, 11)
     val snow = Season.WINTER in ts.seasons
     val grass = when {

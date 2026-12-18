@@ -141,7 +141,11 @@ class TowerWidget : AppWidgetProvider() {
                     c.drawRect((ox - 4).toFloat(), (oy - 3).toFloat(), (ox + gw + 4).toFloat(), (oy + gh + 4).toFloat(), p)
                 }
             }
-            put(base, wx.toFloat(), (SKY + roofH + floors.size * WALL_H).toFloat())
+            // The tower's stone goes on down behind the wall, so it doesn't float over a strip of sky (#21).
+            val by = SKY + roofH + floors.size * WALL_H
+            val ww = base.width / ART_D
+            rect(wx + 2, by, ww - 4, app.hearthspell.ui.tower.BASE_GROUND, 0xFF2C2638.toInt())
+            put(base, wx.toFloat(), by.toFloat())
             return big
         }
     }

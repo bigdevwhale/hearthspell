@@ -52,6 +52,23 @@
                 android:resource="@xml/widget_tower_info" />
         </receiver>
 
+        <receiver
+            android:name=".notify.TodayWidget"
+            android:exported="true"
+            android:label="@string/widget_today_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_today_info" />
+        </receiver>
+
+        <service
+            android:name=".notify.TodayService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+
         <!-- Hands drawn postcards to the app they are shared to. -->
         <provider
             android:name="androidx.core.content.FileProvider"

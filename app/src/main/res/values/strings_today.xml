@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spell_must">Must be done on its day</string>
+    <string name="spell_must_sub">Watering the plants, feeding the cat: on the day it\'s due it stands first in the tower and on the widget.</string>
+    <string name="tower_must">Must do today</string>
+    <string name="tower_must_done">All the must-dos are done for today.</string>
+    <string name="settings_helpers">Helpers in the rooms</string>
+    <string name="settings_helpers_sub">The broom, the sponge and the others walking about the floors. Off: the rooms stay quiet.</string>
+    <string name="widget_today_name">Today in the tower</string>
+    <string name="widget_today_desc">Today\'s chores, ticked off right on the home screen</string>
+    <string name="widget_today_title">Today</string>
+    <string name="widget_today_empty">That\'s all for today. The cat is asleep.</string>
+    <string name="widget_today_done">%1$d of %2$d done</string>
+    <string name="widget_today_clear">No imps</string>
+    <string name="widget_today_must">must</string>
+</resources>

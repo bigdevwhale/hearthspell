@@ -223,6 +223,10 @@ object Art {
     /** A helper still asleep: greyed out, cached. */
     fun helperAsleep(kind: HelperKind): Sprite = synchronized(asleep) { asleep.getOrPut(kind) { helper(kind, 3).muted() } }
 
+    /** The drawables themselves, for the home-screen widget, which can't take a [Sprite]. */
+    fun helperRes(kind: HelperKind): Int = helpers.getValue(kind)[0]
+    fun impRes(kind: ImpKind): Int = imps.getValue(kind)[0]
+
     /** An imp, each kind its own creature; [frame] 0 or 1. */
     fun imp(kind: ImpKind, frame: Int = 0): Sprite = frame(imps.getValue(kind), frame)
 

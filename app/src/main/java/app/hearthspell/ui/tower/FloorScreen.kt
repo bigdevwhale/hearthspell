@@ -144,7 +144,7 @@ private fun rememberCaster(data: WData): Pair<Caster, (Spell) -> Unit> {
         if (imp != null) caster.farewell = imp to System.nanoTime()
         // The helper wakes on the cast that brings its spells to the first level.
         val key = "helper:${kind.name}"
-        if (!helper.awake && HelperState.levelOf(helper.casts + 1) > 0 && key !in data.settings.seen) {
+        if (data.settings.helpers && !helper.awake && HelperState.levelOf(helper.casts + 1) > 0 && key !in data.settings.seen) {
             caster.waking = kind
             container.scope.launch { container.settings.update { it.copy(seen = it.seen + key) } }
         }
